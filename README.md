@@ -117,7 +117,7 @@ scripts/
   pay-devnet.ts 구매자 지갑으로 Solana Pay 결제 실행 (테스트 자금)
   faucet-pow.ts 계정·캡차 없이 devnet SOL 받기 (proof-of-work faucet)
   screenshots.ts 실제 서버를 띄워 스크린샷 생성
-test/           28개 자동 테스트 (fake chain 주입, 네트워크 불필요)
+test/           29개 자동 테스트 (fake chain 주입, 네트워크 불필요)
 ```
 
 ## 6. 보안 경계
