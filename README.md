@@ -11,10 +11,13 @@
 
 | | |
 | --- | --- |
+| **데모 영상 (2분 18초)** | **[Google Drive에서 보기](https://drive.google.com/file/d/1fr17rcfFVXi-C-D5bE_BXqlcl6UOAQH3/view?usp=sharing)** — 링크 생성 → devnet USDC 결제 → reference 자동 확인 → 영수증 → Explorer → 금액 불일치 거절 |
 | 결제 전 화면 | `docs/screenshots/01-checkout-devnet.png` |
 | 영수증 화면 | `docs/screenshots/02-receipt-devnet.png` |
 | 금액 불일치 거절 화면 | `docs/screenshots/03-rejected-devnet.png` |
 | **실제 devnet 거래 증거** | **[`docs/DEMO_EVIDENCE.md`](./docs/DEMO_EVIDENCE.md)** — 서명·슬롯·explorer 링크·영수증 해시 |
+
+> 데모 영상은 devnet 테스트 자금만 쓰는 화면 녹화입니다(한국어 자막, 내레이션 없음). 1080p · H.264 MP4 · 10.3MB.
 
 ---
 
