@@ -19,6 +19,12 @@
 
 > 데모 영상은 devnet 테스트 자금만 쓰는 화면 녹화입니다(한국어 자막, 내레이션 없음). 1080p · H.264 MP4 · 10.3MB.
 
+## 데모 영상 (Demo video)
+
+[▶ Google Drive에서 보기 — 2분 18초 · 1080p · 한국어 자막](https://drive.google.com/file/d/1fr17rcfFVXi-C-D5bE_BXqlcl6UOAQH3/view?usp=sharing)
+
+화면 순서: 결제 링크 생성(0.10 USDC) → 결제 → `reference` 자동 확인 → 서명·슬롯이 담긴 영수증 → Solana Explorer Success/Finalized → 금액 불일치(0.05 USDC) 거절 → 주문 목록(결제 완료/결제 대기).
+
 ---
 
 ## 1. 무엇을 증명하는가
