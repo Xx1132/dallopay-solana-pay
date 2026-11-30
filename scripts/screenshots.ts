@@ -35,6 +35,8 @@ async function main() {
   const { port } = server.address() as AddressInfo;
   const base = `http://127.0.0.1:${port}`;
 
+  const payName = typeof args['pay-name'] === 'string' ? args['pay-name'] : '01-checkout-devnet';
+  const receiptName = typeof args['receipt-name'] === 'string' ? args['receipt-name'] : '02-receipt-devnet';
   const orderId = typeof args.order === 'string' ? args.order : '';
   let view = orderId ? service.getOrder(orderId) : null;
   if (!view) {
@@ -50,19 +52,22 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 });
 
   try {
-    // 1) checkout page, before payment (QR + link + devnet banner)
-    await page.goto(`${base}/pay/${order.id}`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(600);
-    const payShot = path.join(OUT_DIR, '01-checkout-devnet.png');
-    await page.screenshot({ path: payShot, fullPage: true });
-    console.log(`✓ ${payShot}`);
+    // 1) checkout page (QR + link + devnet banner). Skip with --receipt-only
+    //    when the order is already PAID and the pre-payment shot is the one we keep.
+    if (!args['receipt-only']) {
+      await page.goto(`${base}/pay/${order.id}`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(600);
+      const payShot = path.join(OUT_DIR, `${payName}.png`);
+      await page.screenshot({ path: payShot, fullPage: true });
+      console.log(`✓ ${payShot}`);
+    }
 
     // 2) receipt page — only exists once the chain confirms the payment
     const checked = await service.checkOrder(order.id);
     if (checked?.order.status === 'PAID' && checked.receipt) {
       await page.goto(`${base}/r/${order.id}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(400);
-      const receiptShot = path.join(OUT_DIR, '02-receipt-devnet.png');
+      const receiptShot = path.join(OUT_DIR, `${receiptName}.png`);
       await page.screenshot({ path: receiptShot, fullPage: true });
       console.log(`✓ ${receiptShot}`);
       console.log(`  영수증 ${checked.receipt.receiptNo} · ${checked.receipt.explorerUrl}`);

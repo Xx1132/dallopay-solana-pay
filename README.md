@@ -13,7 +13,8 @@
 | --- | --- |
 | 결제 전 화면 | `docs/screenshots/01-checkout-devnet.png` |
 | 영수증 화면 | `docs/screenshots/02-receipt-devnet.png` |
-| 실제 devnet 거래 | `docs/DEMO_EVIDENCE.md` 에 서명·슬롯·explorer 링크 기록 |
+| 금액 불일치 거절 화면 | `docs/screenshots/03-rejected-devnet.png` |
+| **실제 devnet 거래 증거** | **[`docs/DEMO_EVIDENCE.md`](./docs/DEMO_EVIDENCE.md)** — 서명·슬롯·explorer 링크·영수증 해시 |
 
 ---
 
@@ -71,6 +72,10 @@ npm run pay:devnet -- --order <orderId>
 
 # 6) 테스트
 npm test
+
+# 7) 스크린샷 다시 만들기 (선택)
+npx playwright install chromium
+npm run screenshots
 ```
 
 ### 데모 시나리오 (금액 불일치 거절 시연)

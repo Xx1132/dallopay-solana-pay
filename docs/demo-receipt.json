@@ -1,0 +1,22 @@
+{
+  "id": "98e9f73e-35d6-4174-a15d-16654dc324a1",
+  "receiptNo": "DR-20261130-65C8",
+  "orderId": "98e9f73e-35d6-4174-a15d-16654dc324a1",
+  "orderNo": "DP-20261130-2625",
+  "signature": "Jij1o6YKqcPyc7Q2SvAw5ZT8GiybQed3joFLwzaGLJzTJwcqUAnXsFr5HckxJevGTwgzEeeoxC9EukGR4C9FAVZ",
+  "slot": 527936894,
+  "blockTime": 1796039494,
+  "amountBaseUnits": "100000",
+  "amountDisplay": "0.10",
+  "tokenSymbol": "USDC",
+  "tokenMint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "tokenDecimals": 6,
+  "recipient": "7JKGkKEMw2F5Sf967Ddnd91CGrxFJ2HDEeDXeXud8VW4",
+  "payer": "bC7zHbwgxNJBy4KMktWD3wQMcHj6syprAw169ZoHJRG",
+  "reference": "ErXnxivWjHNcQBSqUkXaKg6BrqCNvKToNJvNLjVZshin",
+  "memo": "DalloPay:DP-20261130-2625",
+  "cluster": "devnet",
+  "explorerUrl": "https://explorer.solana.com/tx/Jij1o6YKqcPyc7Q2SvAw5ZT8GiybQed3joFLwzaGLJzTJwcqUAnXsFr5HckxJevGTwgzEeeoxC9EukGR4C9FAVZ?cluster=devnet",
+  "issuedAt": "2026-11-30T11:51:37.198Z",
+  "receiptHash": "2acae575fc8b8202afce50894064966ef9ccd368f0b9c47251c428d2a0ea9471"
+}

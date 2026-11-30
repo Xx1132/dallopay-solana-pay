@@ -33,6 +33,17 @@ test('accepts a payment that matches reference, recipient, mint and amount', () 
   assert.equal(verdict.payment.slot, 1000);
 });
 
+test('accepts the jsonParsed shape the real devnet run produces (reference appended → multisigAuthority)', () => {
+  // On the real transaction the reference key is appended to transferChecked, and
+  // the RPC then reports `multisigAuthority`/`signers` instead of `authority`.
+  const tx = makeParsedTx({ signature: 'sig-multisig-shape', referenceAsMultisigAccount: true });
+  const verdict = analyzeTransaction(order, tx, 'sig-multisig-shape');
+  assert.equal(verdict.ok, true);
+  if (!verdict.ok) return;
+  assert.equal(verdict.payment.payer, PAYER);
+  assert.equal(verdict.payment.amountBaseUnits, '100000');
+});
+
 test('rejects a payment with the wrong amount (0.05 for a 0.10 order)', () => {
   const tx = makeParsedTx({ signature: 'sig-wrong-amount', amount: '50000' });
   const verdict = analyzeTransaction(order, tx, 'sig-wrong-amount');

@@ -423,7 +423,7 @@ export function receiptPage(receipt: Receipt, order: Order, config: AppConfig): 
       <dt>블록 시각</dt><dd>${esc(
         receipt.blockTime ? new Date(receipt.blockTime * 1000).toISOString() : '—',
       )}</dd>
-      <dt>cluster</dt><dd>${esc(receipt.cluster)} (devnet)</dd>
+      <dt>cluster</dt><dd>${esc(receipt.cluster)}</dd>
     </dl>
 
     <div class="divider"></div>

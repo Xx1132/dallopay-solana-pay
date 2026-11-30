@@ -32,6 +32,7 @@ const MEMO_PROGRAM_IDS = new Set([
 ]);
 
 interface TokenTransfer {
+  source: string | null;
   destination: string;
   amountBaseUnits: bigint;
   mint: string | null;
@@ -86,11 +87,22 @@ function collectTokenTransfers(tx: ParsedTransaction): TokenTransfer[] {
     if (typeof info.destination !== 'string') continue;
     const rawAmount = info.tokenAmount?.amount ?? info.amount;
     if (typeof rawAmount !== 'string' || !/^\d+$/.test(rawAmount)) continue;
+    // A Solana Pay payer appends the reference key to the transfer instruction
+    // as a read-only account. SPL Token ignores extra accounts when the owner is
+    // a direct signer, but the RPC's jsonParsed view then reports the owner as
+    // `multisigAuthority` + `signers` instead of `authority`. Accept both.
+    const authority =
+      typeof info.authority === 'string'
+        ? info.authority
+        : typeof info.multisigAuthority === 'string'
+          ? info.multisigAuthority
+          : null;
     transfers.push({
+      source: typeof info.source === 'string' ? info.source : null,
       destination: info.destination,
       amountBaseUnits: BigInt(rawAmount),
       mint: typeof info.mint === 'string' ? info.mint : null,
-      authority: typeof info.authority === 'string' ? info.authority : null,
+      authority,
     });
   }
   return transfers;
@@ -212,7 +224,10 @@ export function analyzeTransaction(
       signature,
       slot: tx.slot,
       blockTime: tx.blockTime ?? null,
-      payer: exact.transfer.authority,
+      // Owner of the source token account is the wallet that paid.
+      payer:
+        exact.transfer.authority ??
+        (exact.transfer.source ? (resolveTokenAccount(tx, exact.transfer.source)?.owner ?? null) : null),
       memo: extractMemo(tx),
       amountBaseUnits: exact.transfer.amountBaseUnits.toString(),
       tokenMint: exact.account?.mint ?? order.tokenMint,

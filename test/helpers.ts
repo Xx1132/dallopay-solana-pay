@@ -29,6 +29,12 @@ export interface TxFixture {
   err?: unknown | null;
   /** Emit a transfer instruction (default true). */
   withTransfer?: boolean;
+  /**
+   * Mimic the jsonParsed shape produced when a Solana Pay reference key is
+   * appended to transferChecked: the RPC reports `multisigAuthority` + `signers`
+   * instead of `authority` (seen on the real devnet run).
+   */
+  referenceAsMultisigAccount?: boolean;
 }
 
 /**
@@ -49,6 +55,7 @@ export function makeParsedTx(fixture: TxFixture): ParsedTransaction {
     memo = 'DalloPay:DP-20261130-ABCD',
     err = null,
     withTransfer = true,
+    referenceAsMultisigAccount = false,
   } = fixture;
 
   const destination = 'DuALTokEnAccoUnt1111111111111111111111111';
@@ -71,13 +78,22 @@ export function makeParsedTx(fixture: TxFixture): ParsedTransaction {
       programId: TOKEN_PROGRAM,
       parsed: {
         type: 'transferChecked',
-        info: {
-          source: 'DuALSourceAccoUnt111111111111111111111111',
-          mint,
-          destination,
-          authority: payer,
-          tokenAmount: { amount, decimals: 6, uiAmount: Number(amount) / 1e6, uiAmountString: String(Number(amount) / 1e6) },
-        },
+        info: referenceAsMultisigAccount
+          ? {
+              source: 'DuALSourceAccoUnt111111111111111111111111',
+              mint,
+              destination,
+              multisigAuthority: payer,
+              signers: [reference ?? REFERENCE],
+              tokenAmount: { amount, decimals: 6, uiAmount: Number(amount) / 1e6, uiAmountString: String(Number(amount) / 1e6) },
+            }
+          : {
+              source: 'DuALSourceAccoUnt111111111111111111111111',
+              mint,
+              destination,
+              authority: payer,
+              tokenAmount: { amount, decimals: 6, uiAmount: Number(amount) / 1e6, uiAmountString: String(Number(amount) / 1e6) },
+            },
       },
     });
   }
