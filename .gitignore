@@ -1,0 +1,26 @@
+# Dependencies / build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.keypair.json
+*.pem
+secrets/
+
+# Local demo state (orders + receipts written at runtime)
+data/*.json
+data/*.tmp
+data/*.log
+!data/.gitkeep
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# logs
+*.log

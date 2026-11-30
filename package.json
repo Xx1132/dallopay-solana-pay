@@ -1,0 +1,37 @@
+{
+  "name": "dallopay-solana-pay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DalloPay — Solana Pay transfer-request checkout demo (devnet only). Built for Busan Blockchain Hackathon 2026, TRACK 02 Solana Venture.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "wallet:new": "tsx scripts/new-wallet.ts",
+    "pay:devnet": "tsx scripts/pay-devnet.ts",
+    "faucet:pow": "tsx scripts/faucet-pow.ts",
+    "screenshots": "tsx scripts/screenshots.ts"
+  },
+  "dependencies": {
+    "@solana/kit": "^6.10.0",
+    "@solana/pay": "^1.0.26",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^20.19.43",
+    "@types/qrcode": "^1.5.6",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
