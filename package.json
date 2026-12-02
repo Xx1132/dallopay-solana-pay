@@ -17,9 +17,11 @@
     "wallet:new": "tsx scripts/new-wallet.ts",
     "pay:devnet": "tsx scripts/pay-devnet.ts",
     "faucet:pow": "tsx scripts/faucet-pow.ts",
-    "screenshots": "tsx scripts/screenshots.ts"
+    "screenshots": "tsx scripts/screenshots.ts",
+    "market:plan": "tsx scripts/market-payout.ts"
   },
   "dependencies": {
+    "@solana-program/token": "0.12.0",
     "@solana/kit": "^6.10.0",
     "@solana/pay": "^1.0.26",
     "dotenv": "^16.6.1",
