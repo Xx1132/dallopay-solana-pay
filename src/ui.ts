@@ -175,6 +175,7 @@ export function indexPage(views: OrderView[], config: AppConfig): string {
 
   const body = `
   <h1>Solana Pay 결제 링크 만들기</h1>
+  <p><a href="/market-invoice">시세를 반영한 인보이스 만들기 · CoinGecko</a></p>
   <p class="lead">금액을 정하면 <strong>Solana Pay 전송 요청 링크</strong>와 QR이 만들어집니다. 손님은 지갑으로 QR을 스캔해 그대로 결제하고, 입금은 서버가 온체인에서 확인한 뒤에만 영수증이 발급됩니다.</p>
 
   <div class="grid two">

@@ -1,5 +1,7 @@
 # DalloPay · Solana Pay 결제 링크 (devnet 데모)
 
+**Long Tail new feature (3 Dec 2026)** · [Market invoice agent, setup and scope](docs/LONG_TAIL.md).
+
 > **Solana devnet · Test funds only** — 이 저장소는 테스트 자금만 쓰는 데모입니다. 실제 결제 효력이 없고, 메인넷에서는 동작하지 않습니다(코드가 시작 단계에서 거부합니다).
 
 부산 블록체인 해커톤 2026 · **TRACK 02 Solana Venture** 출품 빌드.

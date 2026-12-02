@@ -1,5 +1,6 @@
 import express, { type Express, type Request, type Response } from 'express';
 import QRCode from 'qrcode';
+import { addMarketInvoices } from './marketInvoice.js';
 import os from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { loadConfig, type AppConfig } from './config.js';
@@ -21,6 +22,8 @@ export function createApp({ service, config }: AppOptions): Express {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
+
+  addMarketInvoices(app, service, config);
 
   app.get('/health', (_req, res) => {
     res.json({
@@ -130,7 +133,9 @@ export function createApp({ service, config }: AppOptions): Express {
 
 function lanHint(port: number): string[] {
   const hints: string[] = [];
-  for (const entries of Object.values(os.networkInterfaces())) {
+  let interfaces: ReturnType<typeof os.networkInterfaces>;
+  try { interfaces = os.networkInterfaces(); } catch { return hints; }
+  for (const entries of Object.values(interfaces)) {
     for (const entry of entries ?? []) {
       if (entry.family === 'IPv4' && !entry.internal) hints.push(`http://${entry.address}:${port}`);
     }

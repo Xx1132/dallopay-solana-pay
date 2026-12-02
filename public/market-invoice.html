@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market invoice · DalloPay</title>
+<style>body{margin:0;background:#eef3f7;color:#18283c;font:17px/1.5 system-ui}main{max-width:39rem;margin:6vh auto;padding:2.4rem;background:white}h1{letter-spacing:-.045em}label,output{display:block;margin:1rem 0}button,input,select{font:inherit;padding:.6rem}button{background:#153c84;color:white;border:0}pre{white-space:pre-wrap;font-size:.82rem}a{color:#145a99}</style>
+<main><small>DalloPay · Solana devnet · Test funds only</small><h1>Market invoice</h1><p>Choose the contract currency. The agent checks the USDC peg and quote age, then creates a devnet USDC payment request.</p>
+<form><label>Invoice amount <input name="amount" value="1" required></label><label>Contract currency <select name="denomination"><option>USD</option><option>SOL</option></select></label><button>Create invoice</button></form>
+<output aria-live="polite"></output><a id="open" hidden>Open Solana Pay checkout</a><pre></pre><a href="https://www.coingecko.com/en/api">Data by Coingecko API</a></main>
+<script>
+const form = document.querySelector('form'), link = document.querySelector('#open');
+form.onsubmit = async event => {
+  event.preventDefault();
+  const button = form.querySelector('button'), out = document.querySelector('output'), raw = document.querySelector('pre');
+  button.disabled = true;
+  link.hidden = true;
+  raw.textContent = '';
+  out.textContent = 'Checking prices…';
+  try {
+    const response = await fetch('/api/market-invoices', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const result = await response.json();
+    out.textContent = result.checkout ? 'Request ready · ' + result.decision.amount + ' test USDC' : result.reason || result.error;
+    if (result.checkout) { link.href = result.checkout; link.hidden = false; }
+    raw.textContent = JSON.stringify(result.prices || {}, null, 2);
+  } catch { out.textContent = 'Server unavailable. Try again.'; }
+  finally { button.disabled = false; }
+};
+</script></html>
