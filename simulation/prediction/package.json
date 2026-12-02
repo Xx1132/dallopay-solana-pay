@@ -1,0 +1,1 @@
+{"name":"dallopay-market-local-simulation","private":true,"type":"module","scripts":{"test":"node --import tsx check.mjs"},"devDependencies":{"litesvm":"1.6.3"}}

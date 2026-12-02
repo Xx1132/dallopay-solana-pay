@@ -163,3 +163,7 @@ MIT — `LICENSE` 참고.
 ---
 
 문의: 정현욱 · DalloPay (dallopay.com) · 사업자등록번호 705-13-03233
+
+## Prediction-market escrow
+
+The optional [matched-market settlement module](docs/PREDICTION_ESCROW.md) turns two verified Solana Pay deposits into a two-signature SPL Token payout instruction. Its local Solana VM demo runs without funded wallets.
